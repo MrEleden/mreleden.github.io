@@ -24,6 +24,14 @@ I build machine learning systems that ship. Currently at Equans, I own the full 
 
 ## Featured Projects
 
+### [From F1 to Field Hours](./projects.html#project4)
+
+![From F1 to Field Hours (synthetic data)](./assets/img/f1-field-hours-card.png)
+
+> **Stack**: React 19, TypeScript, d3, zustand, Vercel | **Result**: field F1 ~0.05 → ~0.7, ≈1,000 technician hours/yr (illustrative fleet, synthetic data) | [Demo](https://hot-hosting.vercel.app) *(in French, password-protected: [request access](./contact.html))*
+
+Interactive decision tool for predictive maintenance: label quality × sensor-linking volume, lab vs field evaluation, and the payoff in technician hours rather than F1.
+
 ### [Time Series Forecasting at Scale](./projects.html#project1)
 
 ![Forecasting Dashboard](./assets/img/Screenshot%202025-10-15%20120608.png)

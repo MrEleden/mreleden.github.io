@@ -40,6 +40,7 @@ Specialization: Machine Learning, Data Science, Software Engineering
 
 ## Portfolio Projects
 
+- From F1 to Field Hours: Interactive decision tool for predictive maintenance (synthetic data). Shows how work-order labeling and sensor linking drive field F1 (~0.05 → ~0.7) and technician hours (~1,000 h/yr); exposes a 0.99 lab-score trap. React 19, TypeScript, d3, Vercel.
 - Time Series Forecasting at Scale: Production forecasting across retail, rideshare, inventory. 7.1% MAPE on Walmart. PyTorch, MLflow, Optuna, Streamlit.
 - Movie Recommendation System: End-to-end with collaborative filtering and deep learning. RMSE ~0.323. Deployed on Hugging Face Spaces.
 - Floorplan Wall Segmentation: Semantic segmentation with DeepLabV3. 99.4% accuracy, ONNX export.

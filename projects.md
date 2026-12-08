@@ -11,6 +11,40 @@ Production-focused ML projects — end-to-end system design from model developme
 
 ---
 
+## <a name="project4"></a>From F1 to Field Hours
+
+> **Stack**: React 19, TypeScript, Vite, Tailwind CSS, zustand, d3, Vitest, Vercel
+> **Result**: Interactive decision tool showing why a 0.99 lab F1 can return almost no technician hours, and which labeling investment takes the field F1 from ~0.05 to ~0.7 (≈1,000 h/yr on an illustrative fleet, synthetic data)
+> **Links**: [Demo](https://hot-hosting.vercel.app) *(in French, password-protected: [request access](./contact.html))*
+
+![Label × sensor-linking matrix (synthetic data)](./assets/img/f1-field-hours-matrix.png)
+
+![Assumptions: label and sensor-linking methods (synthetic data)](./assets/img/f1-field-hours-setup.png)
+
+Interactive explainer for non-technical decision-makers: how labeling maintenance work orders turns into model quality, then into technician hours and euros, for predictive maintenance on refrigeration cabinets. Every number comes from a simulation on synthetic data: the mechanism is real, the figures are illustrative.
+
+### Challenge
+- Work orders are free text: both the failure type and the cabinet that was repaired must be extracted before a single training example exists
+- Few orders name the equipment in a usable way, so most failures never reach the model and sit silently among the negatives
+- Lab scores mislead: a random split on a small, biased subset leaks site identity and reports 0.99 while the field result is close to zero
+- Decision-makers think in hours and euros, not in F1
+
+### Architecture Decisions
+- **Two levers, one matrix**: the label (failure type: regex → LLM → LLM + human review) brings quality; linking the order to its sensor (typed code → LLM → LLM + review) brings volume. A 3×3 matrix shows the expected field F1 of each pair, with sample size and class imbalance.
+- **Hours as the objective, F1 as the proxy**: each pipeline runs at its hours-optimal threshold (anticipated failures × hours saved per planned visit − false alarms × check time). A single "worth it" rule, net hours above a negligible floor, drives every verdict on every tab.
+- **Honest evaluation**: each pipeline has a random-split lab score, a grouped (site + time) score and a field result, so the 0.99 trap is visible and explained.
+- **Deterministic simulation in TypeScript**: 891 pipelines (label × sensor linking × warning window × model family) with seeded noise; censoring, label noise, logging delay and response time are modeled explicitly. Band tests in Vitest pin the story.
+- **Shared assumptions**: intervention hours, hourly cost and volume live in one store, and every tab (work orders, labeling, lab vs field, ROI) reacts instantly.
+- **Shipping**: Vercel with a signed-cookie password gate in edge middleware (fail-closed) and a public-mode flag for demos.
+
+### Results
+- **Volume beats quality**: better sensor linking takes the field F1 from ~0.05 to ~0.45 even with plain regex labels; adding LLM labels with review reaches ~0.7
+- **The lab trap**: picking the best lab score lands on a 0.99 pipeline that returns roughly zero hours
+- **≈1,000 technician hours a year** in the best cell on the illustrative fleet, with a clear line between investments that pay and those that don't
+- Built to turn a labeling-budget question into hours and euros that non-specialists can weigh
+
+---
+
 ## <a name="project1"></a>Time Series Forecasting at Scale
 
 > **Stack**: PyTorch, Hydra, MLflow, Optuna, FastAPI, Docker, Streamlit
